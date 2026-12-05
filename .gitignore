@@ -1,0 +1,10 @@
+data/raw/
+data/processed/
+node_modules/
+.next/
+out/
+.ipynb_checkpoints/
+__pycache__/
+.env*
+.DS_Store
+.vercel
