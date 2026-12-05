@@ -55,7 +55,7 @@ export default function ConnectivityMap({ countries }: { countries: Country[] })
           <span className="ml-2 inline-block size-2.5 rounded-sm bg-[#e2e6eb]" /> no data
         </div>
       </div>
-      <div className="relative h-[460px] w-full overflow-hidden rounded-md border bg-[#f3f6fa]">
+      <div className="relative h-[300px] w-full sm:h-[460px] overflow-hidden rounded-md border bg-[#f3f6fa]">
         <DeckGL views={new MapView({ repeat: false })} initialViewState={INITIAL} controller layers={layers}
           getTooltip={({ object, layer }) => {
             if (!object) return null

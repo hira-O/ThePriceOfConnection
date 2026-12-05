@@ -61,7 +61,7 @@ export default function PcaScatter3D() {
           {clusterName(c)} <span className="text-muted-foreground tabular-nums">{c.n.toLocaleString()}</span>
         </ToggleGroupItem>)}
       </ToggleGroup>
-      <div ref={box} className="relative h-[420px] w-full overflow-hidden rounded-lg border" style={{ background: SCENE_BG }}
+      <div ref={box} className="relative h-[320px] w-full sm:h-[420px] overflow-hidden rounded-lg border" style={{ background: SCENE_BG }}
         onPointerDown={() => setRotate(false)}>
         <Canvas flat camera={{ position: [3.2, 2.4, 3.2], fov: 45 }} raycaster={{ params: { Points: { threshold: 0.03 } } as never }}>
           {([[2.3, 0, 0], [0, 0, 2.3], [0, 2.3, 0]] as [number, number, number][]).map((to, i) =>

@@ -29,7 +29,7 @@ export default function LaunchSitesMap({ sites }: { sites: Site[] }) {
         <ToggleGroupItem value="2d">Bubble map</ToggleGroupItem>
         <ToggleGroupItem value="3d">3D columns</ToggleGroupItem>
       </ToggleGroup>
-      <div className="relative h-[440px] w-full overflow-hidden rounded-md border bg-[#f3f6fa]">
+      <div className="relative h-[300px] w-full sm:h-[440px] overflow-hidden rounded-md border bg-[#f3f6fa]">
         <DeckGL key={mode} views={new MapView({ repeat: false })} initialViewState={{ ...view, minZoom: 0.5, maxZoom: 8 }} controller layers={layers}
           getTooltip={({ object }) => object ? { style: TIP_STYLE, text: `${(object as Site).site_key} (${(object as Site).country})\n${(object as Site).launches.toLocaleString()} launches, ${(object as Site).failures} failures (${(object as Site)["failure_rate_%"]}%)\n${(object as Site).first_year}–${(object as Site).last_year}` } : null} />
       </div>

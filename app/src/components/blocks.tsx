@@ -19,7 +19,7 @@ export function ChartCard({ title, finding, source, children, className }:
         <CardTitle className="text-base">{title}</CardTitle>
         {finding && <CardDescription>{finding}</CardDescription>}
       </CardHeader>
-      <CardContent className="grid gap-3">
+      <CardContent className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
         {children}
         {source && <div className="border-t pt-2 text-[11px] text-muted-foreground">Source: {source}</div>}
       </CardContent>
@@ -28,7 +28,7 @@ export function ChartCard({ title, finding, source, children, className }:
 }
 
 export function KpiRow({ children }: { children: React.ReactNode }) {
-  return <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">{children}</div>
+  return <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">{children}</div>
 }
 
 export function StatTile({ label, value, note, accent = "#257de0" }: { label: string; value: string; note?: string; accent?: string }) {

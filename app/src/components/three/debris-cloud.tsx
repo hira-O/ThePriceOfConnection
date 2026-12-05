@@ -79,7 +79,7 @@ export default function DebrisCloud() {
           <ToggleGroupItem value="geo">Out to GEO</ToggleGroupItem>
         </ToggleGroup>
       </div>
-      <div ref={box} className="relative h-[480px] w-full overflow-hidden rounded-lg border" style={{ background: SCENE_BG }}>
+      <div ref={box} className="relative h-[340px] w-full sm:h-[480px] overflow-hidden rounded-lg border" style={{ background: SCENE_BG }}>
         {!rows ? <div className="flex h-full items-center justify-center text-sm text-muted-foreground">Loading sample…</div> : (
           <Canvas flat key={zoom} camera={{ position: zoom === "leo" ? [0, 1.5, 3.4] : [0, 6, 14], fov: 45 }} raycaster={{ params: { Points: { threshold: zoom === "leo" ? 0.015 : 0.06 } } as never }}>
             <ambientLight intensity={1.6} /><directionalLight position={[5, 3, 5]} intensity={1.2} />

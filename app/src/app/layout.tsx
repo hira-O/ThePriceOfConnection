@@ -14,7 +14,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <header className="border-b bg-white/90 backdrop-blur sticky top-0 z-40">
-          <div className="mx-auto max-w-7xl px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="relative mx-auto max-w-7xl px-4 py-3 flex items-center gap-x-6 gap-y-2">
             <div className="flex items-center gap-2.5">
               <span className="grid size-8 place-items-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground">PC</span>
               <div>

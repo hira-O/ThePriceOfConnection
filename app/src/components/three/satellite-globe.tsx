@@ -98,11 +98,11 @@ export default function SatelliteGlobe() {
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
           </Button>
           <span>Speed</span>
-          <Slider className="w-28" min={1} max={300} step={1} value={[speed]} onValueChange={(v) => setSpeed(v[0])} />
+          <Slider className="w-24 sm:w-28" min={1} max={300} step={1} value={[speed]} onValueChange={(v) => setSpeed(v[0])} />
           <span className="w-10 tabular-nums">{speed}×</span>
         </div>
       </div>
-      <div ref={box} className="relative h-[480px] w-full overflow-hidden rounded-lg border" style={{ background: SCENE_BG }}>
+      <div ref={box} className="relative h-[340px] w-full sm:h-[480px] overflow-hidden rounded-lg border" style={{ background: SCENE_BG }}>
         {!all ? <div className="flex h-full items-center justify-center text-sm text-muted-foreground">Loading orbital elements…</div> : (
           <Canvas flat camera={{ position: [0, 1.4, 3.4], fov: 45 }} raycaster={{ params: { Points: { threshold: 0.015 } } as never }}>
             <ambientLight intensity={1.6} /><directionalLight position={[5, 3, 5]} intensity={1.2} />
