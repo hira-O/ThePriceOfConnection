@@ -4,6 +4,7 @@ import * as THREE from "three"
 import { feature, mesh } from "topojson-client"
 import type { Topology, GeometryCollection } from "topojson-specification"
 import world from "world-atlas/countries-110m.json"
+import { EARTH_FILL, EARTH_LINES } from "@/lib/colors"
 
 export const EARTH_R_KM = 6378.137
 
@@ -45,16 +46,16 @@ export function Earth({ highlightId }: { highlightId?: string }) {
     <group>
       <mesh>
         <sphereGeometry args={[1, 64, 64]} />
-        <meshStandardMaterial color="#14243b" roughness={1} metalness={0} />
+        <meshBasicMaterial color={EARTH_FILL} />
       </mesh>
       <lineSegments>
         <bufferGeometry><bufferAttribute attach="attributes-position" args={[borders, 3]} /></bufferGeometry>
-        <lineBasicMaterial color="#4a6280" transparent opacity={0.8} />
+        <lineBasicMaterial color={EARTH_LINES} />
       </lineSegments>
       {highlight && (
         <lineSegments>
           <bufferGeometry><bufferAttribute attach="attributes-position" args={[highlight, 3]} /></bufferGeometry>
-          <lineBasicMaterial color="#e76624" />
+          <lineBasicMaterial color="#f47230" linewidth={2} />
         </lineSegments>
       )}
     </group>
@@ -62,5 +63,17 @@ export function Earth({ highlightId }: { highlightId?: string }) {
 }
 
 export function makePointsMaterial(size = 0.012) {
-  return new THREE.PointsMaterial({ size, vertexColors: true, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false })
+  return new THREE.PointsMaterial({ size, vertexColors: true, sizeAttenuation: true })
+}
+
+/** Floating tooltip for 3D scenes, placed at the pointer inside the canvas container. */
+export function SceneTooltip({ tip }: { tip: { x: number; y: number; lines: string[] } | null }) {
+  if (!tip) return null
+  return (
+    <div className="pointer-events-none absolute z-10 rounded-md border bg-popover px-3 py-2 text-xs shadow-md"
+      style={{ left: tip.x + 14, top: tip.y + 14, maxWidth: 260 }}>
+      <div className="font-medium">{tip.lines[0]}</div>
+      {tip.lines.slice(1).map((l) => <div key={l} className="text-muted-foreground">{l}</div>)}
+    </div>
+  )
 }

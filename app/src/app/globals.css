@@ -35,33 +35,33 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* Dark-only space theme. Chart colours follow the validated dark categorical steps. */
+/* Light theme. Chart colours follow the validated light categorical steps (dataviz reference palette). */
 :root {
-  --radius: 0.625rem;
-  --background: #101012;
-  --foreground: #efefef;
-  --card: #191919;
-  --card-foreground: #efefef;
-  --popover: #1f1f1f;
-  --popover-foreground: #efefef;
-  --primary: #338ced;
+  --radius: 0.75rem;
+  --background: #f6f7f9;
+  --foreground: #191919;
+  --card: #ffffff;
+  --card-foreground: #191919;
+  --popover: #ffffff;
+  --popover-foreground: #191919;
+  --primary: #257de0;
   --primary-foreground: #ffffff;
-  --secondary: #262626;
-  --secondary-foreground: #efefef;
-  --muted: #262626;
-  --muted-foreground: #9c9c9c;
-  --accent: #2a2a2a;
-  --accent-foreground: #efefef;
+  --secondary: #f0f2f5;
+  --secondary-foreground: #191919;
+  --muted: #f0f2f5;
+  --muted-foreground: #5f6670;
+  --accent: #eef3fb;
+  --accent-foreground: #191919;
   --destructive: #dc3c3d;
-  --border: #2e2e2e;
-  --input: #2e2e2e;
-  --ring: #338ced;
-  --chart-1: #338ced;
-  --chart-2: #e76624;
-  --chart-3: #00a888;
-  --chart-4: #d28e05;
-  --chart-5: #e24d8b;
-  color-scheme: dark;
+  --border: #e4e7ec;
+  --input: #e4e7ec;
+  --ring: #257de0;
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+  color-scheme: light;
 }
 
 @layer base {

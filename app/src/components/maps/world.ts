@@ -27,3 +27,6 @@ export function worldCountries(): FeatureCollection<Geometry, { name: string; is
   })
   return fc
 }
+
+export const TIP_STYLE = { backgroundColor: "#ffffff", color: "#191919", border: "1px solid #e4e7ec", borderRadius: "8px",
+  fontSize: "12px", padding: "8px 10px", boxShadow: "0 4px 12px rgba(0,0,0,.08)", whiteSpace: "pre-line" }

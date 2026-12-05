@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils"
 
 const LINKS = [
   { href: "/", label: "Overview" },
-  { href: "/connected", label: "A · Connected" },
-  { href: "/crowded", label: "B · Crowded" },
-  { href: "/atmosphere", label: "C · Atmosphere" },
+  { href: "/connected", label: "Connectivity" },
+  { href: "/crowded", label: "Orbital crowding" },
+  { href: "/atmosphere", label: "Atmosphere" },
   { href: "/methods", label: "Methods" },
 ]
 
@@ -18,7 +18,7 @@ export function SiteNav() {
       {LINKS.map((l) => (
         <Link key={l.href} href={l.href}
           className={cn("rounded-md px-3 py-1.5 text-muted-foreground hover:text-foreground hover:bg-accent",
-            path === l.href && "bg-accent text-foreground")}>
+            path === l.href && "bg-accent text-primary font-medium")}>
           {l.label}
         </Link>
       ))}

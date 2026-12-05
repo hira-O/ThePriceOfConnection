@@ -1,12 +1,14 @@
 import { loadData } from "@/lib/data"
-import { PageHeader, ChartCard, MissingData, StatTile } from "@/components/blocks"
+import { PageHeader, ChartCard, MissingData, StatTile, KpiRow, fmt } from "@/components/blocks"
 import { SatelliteGlobe, ConnectivityMap } from "@/components/lazy"
+import { ViewTabs } from "@/components/view-tabs"
 import { SatInternetScatter } from "@/components/charts/analysis-charts"
 import { RankedBars } from "@/components/charts/bar-charts"
 import { OverheadArea } from "@/components/charts/time-charts"
+import { SERIES } from "@/lib/colors"
 
 type Country = { iso3: string; country: string; region: string; internet_pct: number | null; year: number | null; payloads_ever: number; payloads_in_orbit: number; landing_points: number }
-type Stats = { pearson_r_log_sats_vs_internet: number; p_value: number; spearman_rho: number; pearson_r_log_landing_points_vs_internet: number; n_countries: number }
+type Stats = { pearson_r_log_sats_vs_internet: number; p_value: number; spearman_rho: number; n_countries: number }
 type Const = { constellation: string; operator: string; purpose: string; satellites: number; median_alt_km: number }
 type Hourly = { hour_pkt: string; overhead: number; Starlink: number; OneWeb: number; Other: number }
 
@@ -14,40 +16,41 @@ export default async function Connected() {
   const [countries, stats, consts, pk] = await Promise.all([loadData<Country[]>("countries_connectivity.json"),
     loadData<Stats>("internet_vs_satellites_stats.json"), loadData<Const[]>("constellations.json"), loadData<Hourly[]>("pakistan_overhead_hourly.json")])
   const pak = countries?.find((c) => c.iso3 === "PAK")
+  const total = consts?.reduce((s, c) => s + c.satellites, 0) ?? 0
+  const starlink = consts?.find((c) => c.constellation === "Starlink")?.satellites ?? 0
   const avgOver = pk ? pk.reduce((s, r) => s + r.overhead, 0) / pk.length : null
+  const bars = consts?.filter((c) => c.constellation !== "Other").slice(0, 8)
+    .map((r) => ({ ...r, detail: `${r.operator} · ${r.purpose} · ~${Number(r.median_alt_km).toLocaleString()} km up` }))
   return (
     <>
       <PageHeader eyebrow="Research question A · Hira Naseer" title="How are we connected through satellites?"
-        lead="Satellites reach places cables cannot, but most of the world's internet traffic still runs through undersea fibre. This chapter shows what is overhead right now, who owns it, and whether owning satellites goes with being online." />
+        lead="Satellites reach places cables cannot, but undersea fibre still carries about 99% of international internet traffic." />
+      <KpiRow>
+        <StatTile label="Active satellites tracked" value={total ? fmt(total) : "—"} note="CelesTrak, current orbital elements" />
+        <StatTile label="Operated by Starlink" value={total ? `${Math.round((100 * starlink) / total)}%` : "—"} note={`${fmt(starlink)} satellites`} accent={SERIES[0]} />
+        <StatTile label="Satellites above Pakistan at any moment" value={avgOver != null ? avgOver.toFixed(0) : "—"} note="24-hour average" accent={SERIES[1]} />
+        <StatTile label="Pakistanis online" value={pak?.internet_pct != null ? `${pak.internet_pct.toFixed(0)}%` : "—"} note={pak ? `World Bank ${pak.year} · ${pak.landing_points} cable landing point` : undefined} accent={SERIES[2]} />
+      </KpiRow>
       <div className="grid gap-6">
-        <ChartCard title="Every active satellite, right now (3D)" finding="Starlink's shells wrap the planet; navigation and GEO satellites sit much further out. Zoom out to see them."
-          source="CelesTrak GP elements, propagated live with SGP4 (satellite.js)">
-          <SatelliteGlobe />
-        </ChartCard>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <StatTile label="Satellites over Pakistan at any moment (avg.)" value={avgOver != null ? avgOver.toFixed(0) : "—"} note="sub-satellite point inside Pakistan's bounding box" />
-          <StatTile label="Pakistan: people online" value={pak?.internet_pct != null ? `${pak.internet_pct.toFixed(0)}%` : "—"} note={pak?.year ? `World Bank, ${pak.year}` : undefined} />
-          <StatTile label="Pakistan: satellites ever launched" value={pak ? `${pak.payloads_ever}` : "—"} note={pak ? `${pak.landing_points} submarine cable landing points` : undefined} />
-        </div>
-        <ChartCard title="Internet users by country, with the submarine cables that carry most traffic" finding="About 99% of international internet traffic travels through undersea cables (UN News). Satellites matter most where cables and towers do not reach."
-          source="World Bank IT.NET.USER.ZS (latest year per country); TeleGeography submarine cable map">
-          {countries ? <ConnectivityMap countries={countries} /> : <MissingData notebook="notebook 02" />}
+        <ChartCard title="What is overhead, and how the internet really travels" source="CelesTrak GP elements (SGP4); World Bank IT.NET.USER.ZS; TeleGeography submarine cable map">
+          <ViewTabs tabs={[
+            { value: "globe", label: "Live satellites (3D)", insight: "Starlink's shells wrap the planet at about 450–550 km. Zoom out to find GPS and geostationary satellites much further away.", content: <SatelliteGlobe /> },
+            { value: "map", label: "Internet use and undersea cables", insight: "Darker countries have more people online. Hover a country or cable for details.",
+              content: countries ? <ConnectivityMap countries={countries} /> : <MissingData notebook="notebook 02" /> },
+            { value: "pk", label: "Over Pakistan, by hour", insight: "Average number of satellites whose ground point is inside Pakistan, hour by hour (Pakistan time).",
+              content: pk ? <OverheadArea data={pk} /> : <MissingData notebook="notebook 02" /> },
+          ]} />
         </ChartCard>
         <div className="grid gap-6 lg:grid-cols-2">
-          <ChartCard title="Do countries with more satellites have more people online?"
-            finding={stats ? `Weak to moderate link: Pearson r = ${stats.pearson_r_log_sats_vs_internet} on log satellites (Spearman ρ = ${stats.spearman_rho}, ${stats.n_countries} countries). Wealth drives both, so this is correlation, not causation.` : undefined}
-            source="World Bank; CelesTrak SATCAT owners mapped to ISO-3">
+          <ChartCard title="More satellites, more people online?"
+            finding={stats ? `A moderate link (r = ${stats.pearson_r_log_sats_vs_internet} across ${stats.n_countries} countries). Wealth drives both, so this is correlation, not cause.` : undefined}
+            source="World Bank; SATCAT owners mapped to countries">
             {countries ? <SatInternetScatter data={countries} /> : <MissingData notebook="notebook 02" />}
           </ChartCard>
-          <ChartCard title="Who owns the constellations in orbit" finding="One company operates most active satellites." source="CelesTrak GP elements, grouped by name">
-            {consts ? <RankedBars data={consts.filter((c) => c.constellation !== "Other").slice(0, 10).map((r) => ({ ...r, detail: `${r.operator} · ${r.purpose} · ~${Number(r.median_alt_km).toLocaleString()} km` }))}
-              label="constellation" value="satellites" valueLabel="Satellites" detail="detail" /> : <MissingData notebook="notebook 02" />}
+          <ChartCard title="Who runs the constellations" finding="Starlink alone outnumbers every other constellation combined." source="CelesTrak GP elements, grouped by name">
+            {bars ? <RankedBars data={bars} label="constellation" value="satellites" valueLabel="Satellites" detail="detail" height={330} /> : <MissingData notebook="notebook 02" />}
           </ChartCard>
         </div>
-        <ChartCard title="Satellites over Pakistan through the day" finding="Average number of satellites whose ground point is inside Pakistan, by hour (Pakistan time)."
-          source="SGP4 propagation of all active satellites at 10-minute steps for 24 hours (notebook 02)">
-          {pk ? <OverheadArea data={pk} /> : <MissingData notebook="notebook 02" />}
-        </ChartCard>
       </div>
     </>
   )
