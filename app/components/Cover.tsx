@@ -18,8 +18,7 @@ export default function Cover({ story }: { story: Story }) {
         <p className="cover-kicker">{story.course}</p>
         <h1>Satellites connect us.<br /><span>That connection has a price.</span></h1>
         <p className="cover-lede">
-          A data story in {story.pages.filter((p) => !p.label).length} questions about who is up there, what Pakistan contributes, how the internet really travels,
-          what burns up in the atmosphere, and how much more orbit can safely hold, followed by the data reduction behind it.
+          Five questions, one page each: who is up there, what Pakistan adds, how the internet travels, what burns up, and how much more orbit can hold.
         </p>
         <div className="cover-big">
           {big.map((b) => (

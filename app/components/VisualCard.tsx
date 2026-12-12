@@ -32,7 +32,7 @@ export default function VisualCard({ v, children, tools }: { v: Visual; children
           </dl>
         )}
       </div>
-      <footer className="card-f">{d && <span className="fam">{d.category}</span>}Source: {v.source}</footer>
+      <footer className="card-f">Source: {v.source}</footer>
     </section>
   );
 }

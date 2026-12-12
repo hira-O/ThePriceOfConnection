@@ -20,6 +20,41 @@ def _n(x: float, d: int = 0) -> str:
     return f"{x:,.{d}f}"
 
 
+FOCUS = {
+    "space": {"kpis": ["Objects in orbit", "Working satellites", "Launched since 2020"],
+              "visuals": ["space_globe", "space_growth", "space_shells"],
+              "subtitles": {"space_globe": "Positions computed in real time · drag to rotate",
+                            "space_growth": "Objects in orbit each year · press Play",
+                            "space_shells": "Working satellites per 25 km of altitude · press Play"}},
+    "pakistan": {"kpis": ["Working Pakistani satellites", "Launched since 2025", "Overhead at any moment"],
+                 "visuals": ["pk_live", "pk_timeline", "pk_peers"],
+                 "subtitles": {"pk_live": "Where Pakistan's satellites are now, and their next orbit",
+                               "pk_timeline": "Every Pakistani satellite by launch date · filled = working today",
+                               "pk_peers": "Payloads ever launched"}},
+    "connected": {"kpis": ["Traffic through cables", "Submarine cables", "Pakistan online"],
+                  "visuals": ["con_map", "con_landing", "con_scatter"],
+                  "subtitles": {"con_map": "Share of people online, with every submarine cable",
+                                "con_landing": "% online, by number of cable landing points",
+                                "con_scatter": "Each dot is a country · colour = income group"}},
+    "atmosphere": {"kpis": ["Re-entries in 2025", "Alumina in 2025", "Starlink re-entries 2025"],
+                   "visuals": ["atm_reentries", "atm_al2o3", "atm_starlink_share"],
+                   "subtitles": {"atm_reentries": "Objects burning up each year, by type · press Play",
+                                 "atm_al2o3": "Aluminium oxide per year · band = low to high estimate",
+                                 "atm_starlink_share": "Starlink share of payload re-entries"}},
+    "future": {"kpis": ["2041, current pace", "Safe capacity lost by 2100", "Added vs removed, 2025"],
+               "visuals": ["fut_scenarios", "fut_capacity", "fut_events"],
+               "subtitles": {"fut_scenarios": "Objects in orbit under three launch paces · press Play",
+                             "fut_capacity": "Safe capacity left in 2100 under high emissions",
+                             "fut_events": "Fragments from the ten worst breakups"},
+               "takeaway": "To launch more safely: de-orbit satellites within five years, remove the worst debris, and keep constellations out of each other's shells."},
+    "reduction": {"kpis": ["Variance kept by 3 PCs", "Redundant field pairs", "Chi-square, type × zone"],
+                  "visuals": ["red_pca", "red_corr", "red_chi"],
+                  "subtitles": {"red_pca": "Six orbit fields reduced to three components · colour = K-means cluster · drag to rotate",
+                                "red_corr": "Pearson r between orbit fields",
+                                "red_chi": "Observed counts · colour = more (orange) or fewer (blue) than expected"}},
+}
+
+
 def build_story() -> dict:
     d, f = data(), fleet()
     k = d["kpis"]
@@ -217,7 +252,7 @@ def build_story() -> dict:
     pages.append({
         "id": "reduction", "n": 6, "tab": "Data reduction", "label": "Analysis · Lecture 5",
         "question": "How did we reduce 70,000 records to patterns we can see?",
-        "headline": f"Six orbit fields fold into three components that keep {pca_ev:.0f}% of the variation, and the catalogue splits into clear orbit groups",
+        "headline": f"Three components keep {pca_ev:.0f}% of what six orbit fields say, so the charts can show less without losing meaning",
         "takeaway": f"Following Lecture 5: correlation found redundant fields ({len(redundant)} pairs with |r| ≥ 0.9, so one of each pair was dropped), "
                     f"chi-square showed object type and orbit zone are related (V = {chi['cramers_v']:.2f}), histograms and aggregation turned rows into "
                     f"yearly and per-band counts, and clustering grouped orbits and countries. Pakistan falls in the \"{pk_group}\" country group.",
@@ -281,20 +316,38 @@ def build_story() -> dict:
             "Two Pakistani satellites launched in 2025 and 2026 are not yet identified in the public catalogue.",
         ],
     }
+    # ------------------------------------------------------------------ focus
+    # One message per page, readable at first glance (Lecture 1: explanatory, not exploratory; "concentrate on the
+    # information your audience needs"; pixels and attention are the scarcest resources. Lecture 2a: people have
+    # limited memory and get confused by too many things, so minimise reading and build a clear visual hierarchy).
+    # Every page keeps its headline, three numbers and three charts in the same layout (Gestalt similarity, Lecture 3a).
+    # A number that is already a KPI is not drawn again as a chart, and the headline is not repeated as a takeaway.
+    for p in pages:
+        f = FOCUS.get(p["id"])
+        if not f:
+            continue
+        by_label = {k["label"]: k for k in p["kpis"]}
+        p["kpis"] = [by_label[label] for label in f["kpis"]]
+        by_id = {v["id"]: v for v in p["visuals"]}
+        p["visuals"] = [{**by_id[vid], "area": area, "subtitle": f.get("subtitles", {}).get(vid, by_id[vid]["subtitle"])}
+                        for vid, area in zip(f["visuals"], ["hero", "a", "b"])]
+        p["takeaway"] = f.get("takeaway")
+        p.pop("actions", None)
+
     for p in pages:
         for v in p["visuals"]:
             dz = design_for(v["id"])
             if dz:
                 v["design"] = dz
     methods["lectures"] = [
-        {"lecture": "1 · Introduction", "use": "Explanatory, not exploratory: every card title states its finding, and each page answers one question"},
-        {"lecture": "2a · Types and principles", "use": "Each visual is labelled with its family (comparison, composition, distribution, relationship, geospatial); colour-blind safe palette, red kept for alerts"},
-        {"lecture": "3a · Gestalt principles", "use": "Proximity: one card per visual in a fixed grid. Similarity: a type keeps its colour on every page. Figure/ground: Pakistan green, context grey"},
+        {"lecture": "1 · Introduction", "use": "Explanatory, not exploratory: one question and one message per page, three numbers and three charts, card titles state the finding"},
+        {"lecture": "2a · Types and principles", "use": "Each chart picked for its task family (comparison, composition, distribution, relationship, geospatial); colour-blind safe palette, red kept for alerts; little text to read"},
+        {"lecture": "3a · Gestalt principles", "use": "Similarity: every page has the same layout and a type keeps its colour everywhere. Figure/ground: Pakistan green, context grey"},
         {"lecture": "3b · Data preparation", "use": "Dataset and attribute types written in each card's 'Why this chart' note (tables, networks, fields, geometry)"},
         {"lecture": "4 · Cleaning and wrangling", "use": "Notebooks 01 to 03 apply the six techniques; the validation stage logs every check, shown on the left"},
-        {"lecture": "5 · Data reduction", "use": "Data reduction page: correlation, chi-square, aggregation, histograms, sampling, K-means, hierarchical clustering, PCA"},
+        {"lecture": "5 · Data reduction", "use": "Data reduction page: correlation for redundancy, chi-square, PCA with K-means. Aggregation, sampling and clustering also shape the other pages"},
         {"lecture": "7 · What, why, how", "use": "Every card's 'Why this chart' note gives the data abstraction, the {action, target} task, and the marks and channels"},
-        {"lecture": "12 · Multivariate", "use": "PCA scatter, 3D orbit space, parallel coordinates with brushing, bubble map with size and colour"},
+        {"lecture": "12 · Multivariate", "use": "PCA scatter (dimensionality reduction), scatter with colour for a third variable"},
         {"lecture": "13 · Time series", "use": "Line, stacked bar and area charts for trends; hourly granularity for the over-Pakistan count"},
         {"lecture": "Animation", "use": "Animation only where time is the variable, always with play and pause; 3D only where depth is data; soft transitions when slicers change"},
     ]

@@ -3,7 +3,7 @@ export type Design = { category: string; what: string; why: string; how: string 
 export type Visual = { id: string; area: string; title: string; subtitle: string; source: string; design?: Design };
 export type Action = { title: string; text: string };
 export type Page = {
-  id: string; n: number; tab: string; label?: string; question: string; headline: string; takeaway: string;
+  id: string; n: number; tab: string; label?: string; question: string; headline: string; takeaway?: string;
   kpis: Kpi[]; visuals: Visual[]; actions?: Action[];
 };
 export type Methods = {

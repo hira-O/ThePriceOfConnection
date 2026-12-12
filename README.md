@@ -25,25 +25,32 @@ app/                      stage 5   Next.js + React dashboard
 | Page | Question | Hero visual |
 | --- | --- | --- |
 | Home | Title page | Live 3D globe of 16,927 working satellites, the three headline numbers |
-| 1 | How are satellites in space? | Live 3D globe (SGP4), growth since 1957, altitude bands, owners |
-| 2 | What is Pakistan's contribution? | Live map of Pakistan's 7 working satellites, peers, satellites overhead per hour |
+| 1 | How are satellites in space? | Live 3D globe (SGP4), growth since 1957, altitude bands |
+| 2 | What is Pakistan's contribution? | Live map of Pakistan's 7 working satellites, launch timeline, peers |
 | 3 | Satellites or cables? | World map of internet use with every submarine cable |
-| 4 | Impact on the atmosphere | Re-entries per year, alumina estimate, launch sites map |
-| 5 | Can we safely send more? | Three launch paths to 2041, 3D debris cloud, biggest breakups |
-| Analysis | How did we reduce 70,000 records? (Lecture 5) | PCA with K-means, correlation heatmap, chi-square tests, elbow, dendrogram, histogram, parallel coordinates |
+| 4 | Impact on the atmosphere | Re-entries per year, alumina estimate, Starlink's share |
+| 5 | Can we safely send more? | Three launch paths to 2041, capacity lost to warming, biggest breakups |
+| Analysis | How did we reduce 70,000 records? (Lecture 5) | PCA with K-means, correlation heatmap, chi-square test |
 | Methods | How we know | Pipeline, every quality check, sources, limits, where each lecture is applied |
+
+## One message per page
+
+Every page has the same shape: the question, a one-line headline that answers it, three numbers and three charts
+(the hero chart on the left, two supporting charts on the right). A number shown as a KPI is not drawn again as a chart.
+Which KPIs and charts each page keeps is set in one place, `FOCUS` in `backend/viz/story.py`; the other figures stay
+available in `figures.py` and the API.
 
 ## How the course lectures are applied
 
 | Lecture | Where it shows in the dashboard |
 | --- | --- |
-| 1 Introduction | Explanatory, not exploratory: every card title states its finding; one question per page |
-| 2a Types and principles | Every card is labelled with its chart family (comparison, composition, distribution, relationship, geospatial); colour-blind safe palette; red kept for alerts only |
-| 3a Gestalt | Proximity (fixed card grid), similarity (a type keeps its colour on every page), figure/ground (Pakistan green, context grey) |
+| 1 Introduction | Explanatory, not exploratory: one question and one message per page, three numbers and three charts, card titles state the finding |
+| 2a Types and principles | Each chart picked for its task family; colour-blind safe palette; red kept for alerts only; little text to read (people get confused by too many things) |
+| 3a Gestalt | Similarity: every page has the same layout and a type keeps its colour everywhere; figure/ground: Pakistan green, context grey |
 | 3b, 4 Preparation and cleaning | Notebooks use the six cleaning techniques; `clean_validate.py` logs every check on the Methods page |
-| 5 Data reduction | The Analysis page: correlation, chi-square, aggregation, histograms, sampling, K-means, hierarchical clustering, PCA |
+| 5 Data reduction | The Analysis page: correlation for redundancy, chi-square, PCA with K-means |
 | 7 What, why, how | The "ⓘ Why" button on every card shows the data abstraction, the {action, target} task and the marks and channels |
-| 12 Multivariate | PCA scatter, 3D orbit space, parallel coordinates with brushing, bubble map |
+| 12 Multivariate | PCA scatter; scatter with colour as a third variable |
 | 13 Time series | Line, stacked bar and area charts; hourly granularity for the over-Pakistan count |
 | Animation | Animation only where time is the variable, always with play and pause; 3D only where depth is data; soft transitions when slicers change |
 
