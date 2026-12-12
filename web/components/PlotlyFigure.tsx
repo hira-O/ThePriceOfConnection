@@ -12,6 +12,7 @@ export default function PlotlyFigure({ id, layers, rotate }: Props) {
   const f = useFilters();
   const [err, setErr] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  const drawn = useRef(false);
 
   useEffect(() => {
     let alive = true;
@@ -19,7 +20,11 @@ export default function PlotlyFigure({ id, layers, rotate }: Props) {
       .then(([Plotly, fig]) => {
         if (!alive || !el.current) return;
         const { data, layout } = applyFilters(fig, f, layers);
-        return Plotly.react(el.current, { data, layout, frames: fig.frames, config: PLOT_CONFIG }).then(() => alive && setReady(true));
+        // soft transition when a slicer changes an existing 2D chart (Animation lecture: data update transitions)
+        const flat = !fig.frames?.length && !layout.scene && !layout.geo;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (flat && drawn.current && !reduce) layout.transition = { duration: 450, easing: "cubic-in-out" };
+        return Plotly.react(el.current, { data, layout, frames: fig.frames, config: PLOT_CONFIG }).then(() => { drawn.current = true; if (alive) setReady(true); });
       })
       .catch((e) => alive && setErr(String(e.message || e)));
     return () => { alive = false; };

@@ -45,6 +45,7 @@ export const USES: Record<string, { years?: boolean; types?: boolean; groups?: b
   atmosphere: { years: true, types: true },
   future: { years: true, types: true },
   reduction: {},
+  home: { groups: true },
   methods: {},
 };
 

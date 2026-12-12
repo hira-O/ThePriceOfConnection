@@ -555,7 +555,7 @@ def red_corr() -> go.Figure:
     f = [names.get(x, x) for x in cm["features"]]
     r = cm["r"]
     text = [[f"{v:.2f}" for v in row] for row in r]
-    fig = go.Figure(go.Heatmap(z=r, x=f, y=f, zmin=-1, zmax=1, colorscale=[[0, "#1b64be"], [0.5, "#efefef"], [1, "#dc3c3d"]],
+    fig = go.Figure(go.Heatmap(z=r, x=f, y=f, zmin=-1, zmax=1, colorscale=T.DIVERGING,
                                text=text, texttemplate="%{text}", textfont=dict(size=10), xgap=2, ygap=2,
                                colorbar=dict(thickness=8, len=0.8, outlinewidth=0, tickfont=dict(size=10, color=T.INK2), title=dict(text="r", side="top")),
                                hovertemplate="%{y} and %{x}<br>Pearson r = %{z:.3f}<extra></extra>"))
@@ -573,7 +573,7 @@ def _expected(obs: dict, rows: list, cols: list) -> list:
 
 def red_chi() -> go.Figure:
     """Chi-square, object type x orbit zone: cell colour = standardised residual (observed minus expected),
-    cell text = observed count. Red = more than independence predicts, blue = fewer."""
+    cell text = observed count. Orange = more than independence predicts, blue = fewer."""
     ch = data()["chi"]
     obs = {k: v for k, v in ch["observed"].items() if sum(v.values()) >= 50}     # 'Unknown' has 7 rows: too few for the test cell
     rows = [t for t in ["Payload", "Rocket body", "Debris"] if t in obs]
@@ -581,7 +581,7 @@ def red_chi() -> go.Figure:
     exp = _expected(obs, rows, cols)
     res = [[(obs[r][c] - exp[i][j]) / math.sqrt(exp[i][j]) for j, c in enumerate(cols)] for i, r in enumerate(rows)]
     lim = max(abs(v) for row in res for v in row)
-    fig = go.Figure(go.Heatmap(z=res, x=cols, y=rows, zmin=-lim, zmax=lim, colorscale=[[0, "#1b64be"], [0.5, "#efefef"], [1, "#dc3c3d"]],
+    fig = go.Figure(go.Heatmap(z=res, x=cols, y=rows, zmin=-lim, zmax=lim, colorscale=T.DIVERGING,
                                text=[[f"{obs[r][c]:,}" for c in cols] for r in rows], texttemplate="%{text}", textfont=dict(size=12), xgap=3, ygap=3,
                                customdata=[[round(e) for e in row] for row in exp],
                                colorbar=dict(thickness=8, len=0.8, outlinewidth=0, tickfont=dict(size=10, color=T.INK2),
@@ -625,7 +625,7 @@ def red_hist() -> go.Figure:
         fig.add_bar(x=mids, y=h["counts"][g], width=width, name=g, marker=dict(color=T.GROUP_COLORS[g], line=dict(width=0)), meta={"group": g},
                     hovertemplate=f"{g}<br>%{{x:,.0f}} km ± {width / 2:.0f}: %{{y:,}} satellites<extra></extra>")
     fig.update_layout(T.layout(barmode="stack", bargap=0, showlegend=True, margin=dict(l=8, r=12, t=26, b=8),
-                               xaxis=dict(title=dict(text="Altitude (km)"), showgrid=False), yaxis=dict(title=dict(text="Satellites per 10 km")),
+                               xaxis=dict(title=dict(text="Altitude (km)"), showgrid=False, range=[150, 1400]), yaxis=dict(title=dict(text="Satellites per 10 km")),
                                annotations=[dict(x=peak, y=max(tot), text=f"peak at {peak - width / 2:,.0f} to {peak + width / 2:,.0f} km", showarrow=True,
                                                  arrowhead=0, ax=46, ay=-2, xanchor="left", font=dict(size=11, color=T.INK), arrowcolor=T.INK3)]))
     return fig
@@ -643,7 +643,7 @@ def red_kmeans() -> go.Figure:
     shape, ann = T.year_marker(k, f"chosen k = {k}")
     fig.update_layout(T.layout(showlegend=True, margin=dict(l=8, r=8, t=26, b=8), shapes=[shape], annotations=[ann],
                                xaxis=dict(title=dict(text="Number of clusters k"), dtick=1, showgrid=False),
-                               yaxis=dict(title=dict(text="Inertia")),
+                               yaxis=dict(title=dict(text="Inertia"), rangemode="tozero"),
                                yaxis2=dict(T.AXIS_STYLE, overlaying="y", side="right", showgrid=False, range=[0, 1], tickvals=[0, 0.25, 0.5, 0.75, 1],
                                            title=dict(text="Silhouette", font=dict(size=11, color=T.INK3)))))
     return fig
@@ -702,16 +702,49 @@ def red_dendro() -> go.Figure:
                         hovertemplate=f"{names[c]}<br>%{{text}}<extra></extra>")
     pk = [(x, n) for x, n in leaves if n.get("has_pak")]
     if pk:
-        fig.add_scatter(x=[pk[0][0]], y=[0], mode="markers+text", name="Pakistan", text=["Pakistan"], textposition="bottom center",
+        fig.add_scatter(x=[pk[0][0]], y=[0], mode="markers+text", name="Pakistan", text=["Pakistan"], textposition="top center",
                         textfont=dict(color=T.PAKISTAN, size=11), marker=dict(size=12, color="rgba(0,0,0,0)", line=dict(color=T.PAKISTAN, width=2.5)),
                         hoverinfo="skip", showlegend=False)
     cut = cc["cut_height"]
-    fig.update_layout(T.layout(showlegend=True, margin=dict(l=8, r=8, t=26, b=24),
+    fig.update_layout(T.layout(showlegend=True, margin=dict(l=8, r=8, t=26, b=30),
                                xaxis=dict(visible=False, range=[-5, len(leaves) * 10 + 5]),
                                yaxis=dict(title=dict(text="Ward distance"), rangemode="tozero"),
                                shapes=[dict(type="line", xref="paper", x0=0, x1=1, y0=cut, y1=cut, line=dict(color=T.WARM, width=1.4, dash="dash"))],
                                annotations=[dict(xref="paper", x=1, y=cut, text=f"cut → {cc['k']} groups", showarrow=False, xanchor="right", yanchor="bottom",
                                                  font=dict(size=11, color=T.WARM))]))
+    return fig
+
+
+def red_parallel() -> go.Figure:
+    """Parallel coordinates of countries (Lecture 12): one line per country, coloured by its hierarchical cluster.
+    Plotly's parcoords supports brushing: drag along an axis to keep a range and fade the rest."""
+    d = data()
+    cc = d["country_clusters"]
+    names = {int(p["cluster"]): p["name"] for p in cc["profiles"]}
+    inc = {g: i + 1 for i, g in enumerate(T.INCOME_ORDER)}
+    rows = [c for c in d["countries"] if c.get("cluster") is not None and c["internet_pct"] is not None and c["income"] in inc]
+    k = len(names)
+    scale = []
+    for i in range(k):
+        scale += [[i / k, CLUSTER_COLORS[i]], [(i + 1) / k, CLUSTER_COLORS[i]]]
+    lg = lambda v: math.log10(v + 1)
+    ticks = [0, 1, 10, 100, 1000, 10000]
+    fig = go.Figure(go.Parcoords(
+        line=dict(color=[int(c["cluster"]) for c in rows], colorscale=scale, cmin=-0.5, cmax=k - 0.5, showscale=False),
+        labelfont=dict(size=12, color=T.INK), tickfont=dict(size=10, color=T.INK2), rangefont=dict(size=1, color="rgba(0,0,0,0)"),
+        dimensions=[
+            dict(label="Group", values=[int(c["cluster"]) for c in rows], tickvals=list(range(k)), ticktext=[names[i] for i in range(k)]),
+            dict(label="% online", values=[c["internet_pct"] for c in rows], range=[0, 100]),
+            dict(label="Income group", values=[inc[c["income"]] for c in rows], tickvals=[1, 2, 3, 4], ticktext=["Low", "Lower middle", "Upper middle", "High"]),
+            dict(label="Cable landings", values=[lg(c["landing_points"]) for c in rows], tickvals=[lg(t) for t in ticks[:4]], ticktext=[str(t) for t in ticks[:4]]),
+            dict(label="Payloads launched", values=[lg(c["payloads_ever"]) for c in rows], tickvals=[lg(t) for t in ticks], ticktext=[f"{t:,}" for t in ticks]),
+        ]))
+    pk = next((c for c in rows if c["iso3"] == "PAK"), None)
+    note = (f"Pakistan: {pk['internet_pct']:.0f}% online, {pk['income'].lower()}, {pk['landing_points']} cable landing{'s' if pk['landing_points'] != 1 else ''}, "
+            f"{pk['payloads_ever']} payloads → {names[int(pk['cluster'])].lower()}") if pk else ""
+    fig.update_layout(T.layout(margin=dict(l=200, r=60, t=40, b=28),
+                               annotations=[dict(x=0, y=-0.08, xref="paper", yref="paper", xanchor="left", yanchor="top", showarrow=False,
+                                                 text=note, font=dict(size=11, color=T.PAKISTAN))]))
     return fig
 
 
@@ -743,9 +776,32 @@ FIGURES = {
     "fut_scenarios": fut_scenarios, "fut_capacity": fut_capacity, "fut_flows": fut_flows, "fut_debris3d": fut_debris3d, "fut_events": fut_events,
     "atm_sites": atm_sites,
     "red_pca": red_pca, "red_corr": red_corr, "red_chi": red_chi, "red_chi_launch": red_chi_launch, "red_hist": red_hist,
-    "red_kmeans": red_kmeans, "red_dendro": red_dendro,
+    "red_kmeans": red_kmeans, "red_dendro": red_dendro, "red_parallel": red_parallel,
 }
 
 
+def _zero_baseline(fig: go.Figure) -> go.Figure:
+    """Course rule (Lectures 2a and 7): length encodes magnitude only if the bar starts at zero, so every bar and area
+    axis is forced to include zero. Log axes and axes that already start at zero are left alone."""
+    lay = fig.layout
+    axes = set()
+    for t in fig.data:
+        if t.type == "bar":
+            horiz = t.orientation == "h"
+            axes.add(("x" if horiz else "y") + ((t.xaxis or "x")[1:] if horiz else (t.yaxis or "y")[1:]))
+        elif t.type == "scatter" and t.fill in ("tozeroy", "tonexty", "toself"):
+            axes.add("y" + (t.yaxis or "y")[1:])
+    for a in axes:
+        name = ("xaxis" if a[0] == "x" else "yaxis") + a[1:]
+        ax = lay[name]
+        if ax.type == "log":
+            continue
+        if ax.range is not None and ax.range[0] is not None and ax.range[0] > 0:
+            ax.range = [0, ax.range[1]]
+        if ax.range is None:
+            ax.rangemode = "tozero"
+    return fig
+
+
 def build(fid: str) -> go.Figure:
-    return FIGURES[fid]()
+    return _zero_baseline(FIGURES[fid]())

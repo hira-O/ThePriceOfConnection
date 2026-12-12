@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getJSON } from "@/lib/api";
 import { FilterProvider } from "@/lib/filters";
 import type { Story } from "@/lib/types";
+import Cover from "./Cover";
 import MethodsPage from "./MethodsPage";
 import Slicers from "./Slicers";
 import StoryPage from "./StoryPage";
@@ -10,17 +11,17 @@ import StoryPage from "./StoryPage";
 export default function Dashboard() {
   const [story, setStory] = useState<Story | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const [page, setPage] = useState("space");
+  const [page, setPage] = useState("home");
 
   useEffect(() => { getJSON<Story>("story").then(setStory).catch((e) => setErr(String(e.message || e))); }, []);
   useEffect(() => {
-    const read = () => setPage(window.location.hash.slice(1) || "space");
+    const read = () => setPage(window.location.hash.slice(1) || "home");
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
   }, []);
 
-  const ids = story ? [...story.pages.map((p) => p.id), "methods"] : [];
+  const ids = story ? ["home", ...story.pages.map((p) => p.id), "methods"] : [];
   const go = useCallback((id: string) => { window.location.hash = id; }, []);
   const step = useCallback((d: number) => {
     const i = ids.indexOf(page);
@@ -53,11 +54,12 @@ export default function Dashboard() {
           </div>
           <Slicers page={page} />
         </header>
-        <main className="canvas">
-          {current ? <StoryPage key={current.id} page={current} /> : <MethodsPage m={story.methods} />}
+        <main className={`canvas${page === "home" ? " canvas-home" : ""}`}>
+          {page === "home" ? <Cover story={story} /> : current ? <StoryPage key={current.id} page={current} /> : <MethodsPage m={story.methods} />}
         </main>
         <nav className="tabs" aria-label="Story pages">
           <button className="arrow" onClick={() => step(-1)} disabled={idx <= 0} aria-label="Previous page">‹</button>
+          <a href="#home" aria-current={page === "home" ? "page" : undefined}><i>⌂</i>Home</a>
           {story.pages.map((p) => (
             <a key={p.id} href={`#${p.id}`} aria-current={p.id === page ? "page" : undefined}><i>{p.n}</i>{p.tab}</a>
           ))}

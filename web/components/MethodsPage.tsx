@@ -49,6 +49,12 @@ export default function MethodsPage({ m }: { m: Methods }) {
           <header className="card-h"><div><h3>Data sources</h3><p>What each source answers</p></div></header>
           <div className="card-b tbl"><table><tbody>{m.sources.map((s) => <tr key={s.name}><td><b>{s.name}</b><small>{s.use}</small></td></tr>)}</tbody></table></div>
         </section>
+        {m.lectures && (
+          <section className="card area-d">
+            <header className="card-h"><div><h3>How the course shaped the dashboard</h3><p>Where each DS 360 lecture is applied</p></div></header>
+            <div className="card-b tbl"><table><tbody>{m.lectures.map((l) => <tr key={l.lecture}><td className="lec">{l.lecture}</td><td>{l.use}</td></tr>)}</tbody></table></div>
+          </section>
+        )}
         <section className="card area-c">
           <header className="card-h"><div><h3>Limits to keep in mind</h3><p>What the numbers cannot tell you</p></div></header>
           <ul className="card-b list">{m.limits.map((l) => <li key={l}><span>{l}</span></li>)}</ul>

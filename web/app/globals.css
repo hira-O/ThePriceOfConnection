@@ -77,11 +77,14 @@ button, input, select { font: inherit; color: inherit; }
 .grid-pakistan { grid-template-areas: "hero hero hero hero hero a a a a c c c" "d d d d d a a a a b b b"; }
 .grid-connected { grid-template-rows: minmax(0, .62fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "hero hero hero hero hero hero hero a a a a a" "hero hero hero hero hero hero hero b b b b b" "hero hero hero hero hero hero hero c c c c c"; }
 .grid-atmosphere { grid-template-areas: "hero hero hero hero hero hero a a a d d d" "hero hero hero hero hero hero b b b c c c"; }
-.grid-reduction { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); min-height: 960px;
-  grid-template-areas: "hero hero hero hero hero hero a a a e e e" "hero hero hero hero hero hero b b b f f f" "c c c c c c c d d d d d"; }
+.grid-reduction { grid-template-rows: repeat(4, minmax(0, 1fr)); min-height: 1320px;
+  grid-template-areas: "hero hero hero hero hero hero a a a e e e" "hero hero hero hero hero hero b b b f f f" "c c c c c c c d d d d d" "g g g g g g g g g g g g"; }
 .grid-future { grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "hero hero hero hero hero hero a a a e e e" "b b b b c c c c d d d d"; }
-.grid-methods { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "a a a a a a a a b b b b" "a a a a a a a a c c c c"; min-height: 520px; }
-.area-hero { grid-area: hero; } .area-a { grid-area: a; } .area-b { grid-area: b; } .area-c { grid-area: c; } .area-d { grid-area: d; } .area-e { grid-area: e; } .area-f { grid-area: f; }
+.grid-methods { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "a a a a a a a a b b b b" "a a a a a a a a c c c c" "d d d d d d d d d d d d"; min-height: 520px; }
+.page-methods { height: auto; }
+.page-methods > .grid { flex: none; min-height: 900px; }
+td.lec { white-space: nowrap; font-weight: 600; color: var(--ink); width: 1%; }
+.area-hero { grid-area: hero; } .area-a { grid-area: a; } .area-b { grid-area: b; } .area-c { grid-area: c; } .area-d { grid-area: d; } .area-e { grid-area: e; } .area-f { grid-area: f; } .area-g { grid-area: g; }
 
 .card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 6px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, .04); overflow: hidden; }
@@ -100,7 +103,7 @@ button, input, select { font: inherit; color: inherit; }
 .overlay-tools { position: absolute; top: 4px; right: 8px; z-index: 5; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .overlay-status { position: absolute; left: 10px; bottom: 6px; z-index: 5; display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink2);
   background: rgba(255, 255, 255, .85); padding: 2px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
-.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #dc3c3d; box-shadow: 0 0 0 3px rgba(220, 60, 61, .18); }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: #257de0; box-shadow: 0 0 0 3px rgba(37, 125, 224, .22); }
 
 .takeaway { display: flex; gap: 12px; align-items: baseline; background: var(--card); border: 1px solid var(--line); border-radius: 6px;
   padding: 9px 14px; box-shadow: inset 3px 0 0 var(--navy); font-size: 13.5px; }
@@ -157,4 +160,64 @@ td small { display: block; color: var(--ink3); font-size: 11.5px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .headline { flex-direction: column; align-items: flex-start; gap: 6px; }
   .slicers { width: 100%; }
+}
+
+/* "Why this chart": the What / Why / How note (Lecture 7) over the plot */
+.why { position: absolute; inset: 0; z-index: 6; margin: 0; padding: 10px 14px; overflow: auto; background: rgba(255, 255, 255, .97);
+  display: grid; gap: 8px; align-content: start; font-size: 12.5px; line-height: 1.45; }
+.why div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; }
+.why dt { color: var(--ink3); font-weight: 600; }
+.why dd { margin: 0; color: var(--ink); }
+.fam { display: inline-block; margin-right: 8px; padding: 0 6px; border-radius: 3px; background: #eef1f5; color: var(--ink2); }
+@media (max-width: 620px) { .why div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* ---------------------------------------------------------------- title page */
+.canvas-home { padding: 0; background:
+  radial-gradient(1px 1px at 12% 18%, #ffffffb0 50%, transparent 51%), radial-gradient(1px 1px at 33% 72%, #ffffff80 50%, transparent 51%),
+  radial-gradient(1.5px 1.5px at 58% 12%, #ffffffa0 50%, transparent 51%), radial-gradient(1px 1px at 81% 64%, #ffffff90 50%, transparent 51%),
+  radial-gradient(1px 1px at 92% 22%, #ffffff70 50%, transparent 51%), radial-gradient(1.5px 1.5px at 47% 88%, #ffffff80 50%, transparent 51%),
+  radial-gradient(1px 1px at 6% 82%, #ffffff90 50%, transparent 51%), radial-gradient(1px 1px at 70% 40%, #ffffff60 50%, transparent 51%),
+  radial-gradient(ellipse at 70% 45%, #1c3b63 0%, #0d1b2d 55%, #070f1b 100%); }
+.cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 12px; min-height: 100%; color: #fff; }
+.cover-text { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 28px 12px 28px 40px; }
+.cover-kicker { margin: 0; font-size: 12px; letter-spacing: .04em; color: #9fb4cc; }
+.cover h1 { margin: 0; font-size: clamp(30px, 3.4vw, 52px); line-height: 1.08; font-weight: 700; }
+.cover h1 span { color: #8cc4ff; }
+.cover-lede { margin: 0; max-width: 60ch; font-size: 15px; line-height: 1.55; color: #c9d6e6; }
+.cover-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cover-big div { border-left: 3px solid #257de0; padding: 2px 0 2px 12px; }
+.cover-big div:last-child { border-left-color: #3ddc84; }
+.cover-big b { display: block; font-size: clamp(24px, 2.4vw, 38px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cover-big span { display: block; font-size: 12.5px; color: #b9c6d6; }
+.cover-qs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cover-qs a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #2b4566; border-radius: 6px; background: #ffffff0d;
+  color: #fff; text-decoration: none; transition: background .2s, border-color .2s, transform .2s; }
+.cover-qs a:hover { background: #ffffff1f; border-color: #5b8cc4; transform: translateY(-1px); }
+.cover-qs i { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #257de0; font-style: normal; font-weight: 700; font-size: 12px; }
+.cover-qs b { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.cover-qs small { display: block; font-size: 11.5px; color: #9fb4cc; }
+.cover-go { align-self: flex-start; padding: 10px 18px; border-radius: 6px; background: #257de0; color: #fff; text-decoration: none; font-weight: 600; }
+.cover-go:hover { background: #1b64be; }
+.cover-team { margin: 0; font-size: 12px; color: #8ea3bb; }
+.cover-globe { position: relative; min-height: 520px; }
+.cover-globe .overlay-status { background: #0d1b2dcc; color: #c9d6e6; }
+
+/* soft transitions when a page opens (Animation lecture): cards rise in, in reading order */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.page .kpi, .page .card, .cover-text > * { animation: rise .45s ease-out both; }
+.page .kpi:nth-child(2) { animation-delay: .04s; } .page .kpi:nth-child(3) { animation-delay: .08s; }
+.page .kpi:nth-child(4) { animation-delay: .12s; } .page .kpi:nth-child(5) { animation-delay: .16s; }
+.grid > .card:nth-child(2) { animation-delay: .1s; } .grid > .card:nth-child(3) { animation-delay: .16s; }
+.grid > .card:nth-child(4) { animation-delay: .22s; } .grid > .card:nth-child(5) { animation-delay: .28s; }
+.grid > .card:nth-child(n+6) { animation-delay: .34s; }
+.cover-text > :nth-child(2) { animation-delay: .08s; } .cover-text > :nth-child(3) { animation-delay: .16s; }
+.cover-text > :nth-child(4) { animation-delay: .24s; } .cover-text > :nth-child(n+5) { animation-delay: .32s; }
+
+@media (max-width: 1100px) {
+  .cover { grid-template-columns: minmax(0, 1fr); }
+  .cover-text { padding: 24px 18px; }
+  .cover-globe { min-height: 420px; }
+}
+@media (max-width: 620px) {
+  .cover-big, .cover-qs { grid-template-columns: minmax(0, 1fr); }
 }

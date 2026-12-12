@@ -5,7 +5,7 @@ Encoding rules used by every figure (Cleveland & McGill, Munzner):
   1. The comparison that answers the page's question goes on POSITION on a common scale.
   2. LENGTH (bars) for magnitudes, never angle or area.
   3. HUE only for identity (which type, which constellation), in a FIXED order that never changes between charts.
-  4. LIGHTNESS of one hue for ordered amounts (sequential), two hues around grey for signed amounts (diverging).
+  4. LIGHTNESS of one hue for ordered amounts (sequential), blue and orange around grey for signed amounts (diverging; red is kept for alerts).
   5. Focus and context: the series the finding is about keeps its colour, everything else turns CONTEXT grey.
   6. Pakistan is always the same green, and nothing else is ever green.
 
@@ -50,8 +50,9 @@ SEQ_BLUE = [[0.0, "#cce3fd"], [0.25, "#84b9f3"], [0.5, "#338ced"], [0.75, "#1b64
 # ordinal blue for income groups (lightest step still clears 2:1 on white)
 INCOME_ORDER = ["Low income", "Lower middle income", "Upper middle income", "High income"]
 INCOME_COLORS = {"Low income": "#84b9f3", "Lower middle income": "#519ced", "Upper middle income": "#2370cd", "High income": "#0f4a96"}
-# diverging blue / grey / red (residuals, correlations)
-DIVERGING = [[0.0, "#1b64be"], [0.5, "#efefef"], [1.0, "#dc3c3d"]]
+# diverging blue / grey / orange (residuals, correlations). Not red: Lecture 2a reserves red for errors and alerts,
+# and blue against orange stays apart for the common red-green colour blindness.
+DIVERGING = [[0.0, "#1b64be"], [0.5, "#efefef"], [1.0, "#c4561a"]]
 
 AXIS_STYLE = dict(gridcolor=GRID, zerolinecolor=AXIS, linecolor=AXIS, showline=False, ticks="",
                   tickfont=dict(size=11, color=INK2), title=dict(font=dict(size=11, color=INK3), standoff=6),

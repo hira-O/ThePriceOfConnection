@@ -1,5 +1,6 @@
 export type Kpi = { label: string; value: string; note?: string; tone?: "pakistan" };
-export type Visual = { id: string; area: string; title: string; subtitle: string; source: string };
+export type Design = { category: string; what: string; why: string; how: string };
+export type Visual = { id: string; area: string; title: string; subtitle: string; source: string; design?: Design };
 export type Action = { title: string; text: string };
 export type Page = {
   id: string; n: number; tab: string; label?: string; question: string; headline: string; takeaway: string;
@@ -10,6 +11,7 @@ export type Methods = {
   pipeline: { step: string; text: string; where: string }[];
   sources: { name: string; use: string }[];
   limits: string[];
+  lectures?: { lecture: string; use: string }[];
 };
 export type Story = { title: string; team: string; course: string; as_of: string; pages: Page[]; methods: Methods };
 export type Fleet = {

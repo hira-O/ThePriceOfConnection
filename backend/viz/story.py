@@ -12,6 +12,7 @@ so text and charts can never disagree.
 """
 from __future__ import annotations
 
+from .design import design_for
 from .figures import data, fleet, pakistan_reference
 
 
@@ -243,6 +244,9 @@ def build_story() -> dict:
              "subtitle": "Lecture 5 · numerosity reduction: low orbit objects in 10 km altitude bins", "source": "CelesTrak SATCAT"},
             {"id": "red_chi_launch", "area": "f", "title": "Launches fail far less often than they used to",
              "subtitle": "Lecture 5 · chi-square test: mission outcome by launch era", "source": "Kaggle, All Space Missions from 1957, SciPy"},
+            {"id": "red_parallel", "area": "g", "title": "Internet use, income and cables move together; satellites set a few countries apart",
+             "subtitle": "Lecture 12 · parallel coordinates: one line per country, coloured by its group · drag along an axis to brush",
+             "source": "World Bank, TeleGeography, CelesTrak SATCAT"},
         ],
     })
     methods = {
@@ -277,6 +281,23 @@ def build_story() -> dict:
             "Two Pakistani satellites launched in 2025 and 2026 are not yet identified in the public catalogue.",
         ],
     }
+    for p in pages:
+        for v in p["visuals"]:
+            dz = design_for(v["id"])
+            if dz:
+                v["design"] = dz
+    methods["lectures"] = [
+        {"lecture": "1 · Introduction", "use": "Explanatory, not exploratory: every card title states its finding, and each page answers one question"},
+        {"lecture": "2a · Types and principles", "use": "Each visual is labelled with its family (comparison, composition, distribution, relationship, geospatial); colour-blind safe palette, red kept for alerts"},
+        {"lecture": "3a · Gestalt principles", "use": "Proximity: one card per visual in a fixed grid. Similarity: a type keeps its colour on every page. Figure/ground: Pakistan green, context grey"},
+        {"lecture": "3b · Data preparation", "use": "Dataset and attribute types written in each card's 'Why this chart' note (tables, networks, fields, geometry)"},
+        {"lecture": "4 · Cleaning and wrangling", "use": "Notebooks 01 to 03 apply the six techniques; the validation stage logs every check, shown on the left"},
+        {"lecture": "5 · Data reduction", "use": "Data reduction page: correlation, chi-square, aggregation, histograms, sampling, K-means, hierarchical clustering, PCA"},
+        {"lecture": "7 · What, why, how", "use": "Every card's 'Why this chart' note gives the data abstraction, the {action, target} task, and the marks and channels"},
+        {"lecture": "12 · Multivariate", "use": "PCA scatter, 3D orbit space, parallel coordinates with brushing, bubble map with size and colour"},
+        {"lecture": "13 · Time series", "use": "Line, stacked bar and area charts for trends; hourly granularity for the over-Pakistan count"},
+        {"lecture": "Animation", "use": "Animation only where time is the variable, always with play and pause; 3D only where depth is data; soft transitions when slicers change"},
+    ]
     return {"title": "The Price of Connection", "team": "OrbitX · Malaika Salam, Hira Naseer, Malaika Noor",
             "course": "Data Visualization · BSDS-F-24-A · Air University Islamabad", "as_of": d["as_of"], "pages": pages, "methods": methods}
 
