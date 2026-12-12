@@ -292,7 +292,7 @@ def build_story() -> dict:
                     "Stage 3 builds every chart in Python; this dashboard only draws them.",
         "pipeline": [
             {"step": "Collect", "text": "CelesTrak SATCAT and GP, TeleGeography cables, World Bank internet use, Kaggle launches", "where": "notebooks 01 to 03"},
-            {"step": "Clean", "text": "Types, duplicates, physical range rules, name standardisation, missing internet years set to missing, not zero", "where": "notebooks 01 to 05"},
+            {"step": "Clean", "text": "Types, duplicates, physical range rules, name standardisation, missing internet years set to missing, not zero", "where": "notebooks 01 to 04"},
             {"step": "Validate", "text": "49 checks: SGP4 propagation, Kepler cross-check, stock and flow identities, chi-square recomputed", "where": "backend/pipeline/clean_validate.py"},
             {"step": "Visualise", "text": "Every chart built with Plotly in Python, colours and order fixed in one theme", "where": "backend/viz/figures.py"},
             {"step": "Serve", "text": "FastAPI returns figures, KPIs and story text as JSON; Next.js and React lay them out", "where": "backend/api, app/"},

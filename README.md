@@ -97,14 +97,15 @@ NEXT_PUBLIC_API_URL=http://localhost:8000/api npm run dev      # Windows PowerSh
 **Re-running the whole pipeline**
 
 ```
+jupyter nbconvert --to notebook --execute notebooks/04_story_tables.ipynb   # the 13 story tables, from the exports of 01 to 03
 python backend/pipeline/basemap.py           # coastlines and the Pakistan border
 python backend/pipeline/clean_validate.py    # about a minute: checks, SGP4 runs, processed data
 python -m backend.export_static
 ```
 
-`clean_validate.py` reads the notebook exports in `data/exports/`. Some of the tables it needs (scenarios, Sankey,
-country clusters, outliers and a few more) come from notebooks 04 and 05, which are not in this repo yet. Until they are
-added, the dashboard runs from the processed files already committed in `backend/data/processed/`.
+`clean_validate.py` reads the notebook exports in `data/exports/`. Notebooks 01 to 03 make most of them; notebook 04
+builds the rest (scenarios, Sankey, orbit and country clusters, outliers, Pakistan's satellites and a few more) from
+those exports alone, so it needs no download.
 
 ## How the slicers work
 
@@ -119,5 +120,6 @@ A slicer that does not apply to a page is greyed out, as with Power BI's "edit i
 | `01_satcat_base_table.ipynb` | Malaika Noor | CelesTrak SATCAT (shared base table used by everyone) |
 | `02_connectivity.ipynb` | Hira Naseer | CelesTrak GP elements, World Bank internet users, TeleGeography cables |
 | `03_atmosphere_launches.ipynb` | Malaika Salam | SATCAT re-entries, Kaggle space missions, published research factors |
+| `04_story_tables.ipynb` | Group | Exports of `01` to `03` only: flows, scenarios, shells, Sankey, K-means, PCA, outliers, country clusters |
 
-Run `01` first: `02` and `03` read `data/processed/satcat_clean.csv`.
+Run `01` first: `02` and `03` read `data/processed/satcat_clean.csv`. Run `04` last.
