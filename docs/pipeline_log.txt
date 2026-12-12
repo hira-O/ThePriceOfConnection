@@ -58,7 +58,7 @@ Reference time 2026-12-07 06:00 UTC
   [PASS ] Debris sample · Stratified sample keeps the real type shares: largest share gap 0.25 points
   [FIXED] Fleet · Constellation counts match the cleaned fleet: Starlink 11178→11177 -> counts taken from the cleaned fleet
   Pakistan's own satellites in the active set: PRSC-EO1, PRSC-E03, PAKSAT-MM1, PRSC-S1, PAKTES 1A, PRSS-1, PAUSAT-1
-  wrote dash.json (1,366 KB)
+  wrote dash.json (1,329 KB)
   wrote fleet.json (3,086 KB)
   wrote quality.json (8 KB)
 Checks: {'pass': 38, 'fixed': 5, 'warn': 6}
