@@ -1,14 +1,10 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+// `npm run export` writes a static site to out/ that reads the JSON in public/api (no Python server needed).
+const config: NextConfig = {
+  output: process.env.NEXT_OUTPUT === "export" ? "export" : undefined,
+  images: { unoptimized: true },
+  reactStrictMode: true,
 };
 
-export default nextConfig;
+export default config;
