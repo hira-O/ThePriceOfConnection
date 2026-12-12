@@ -50,7 +50,7 @@ export default function StoryPage({ page }: { page: Page }) {
         </div>
       </div>
       <KpiStrip kpis={page.kpis} />
-      <div className={`grid grid-${page.id}`}>
+      <div className="grid grid-story">
         {page.visuals.map((v) => <Visualize key={v.id} v={v} />)}
         {page.actions && (
           <section className="card area-e actions" aria-labelledby="t-actions">
@@ -62,7 +62,7 @@ export default function StoryPage({ page }: { page: Page }) {
           </section>
         )}
       </div>
-      <div className="takeaway"><b>Takeaway</b><span>{page.takeaway}</span></div>
+      {page.takeaway && <div className="takeaway"><b>So what</b><span>{page.takeaway}</span></div>}
     </div>
   );
 }
