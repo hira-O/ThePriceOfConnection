@@ -1,5 +1,5 @@
 """
-export_static.py · writes every API response to web/public/api so the dashboard also runs without the server
+export_static.py · writes every API response to app/public/api so the dashboard also runs without the server
 (presentation day backup, or a static host). Same paths as the API, with .json added.
 
 Run from the repo root:   python -m backend.export_static
@@ -13,7 +13,7 @@ from pathlib import Path
 from backend.viz import figures as FIG
 from backend.viz.story import build_story, pakistan_table
 
-OUT = Path(__file__).resolve().parents[1] / "web" / "public" / "api"
+OUT = Path(__file__).resolve().parents[1] / "app" / "public" / "api"
 
 
 def write(path: Path, text: str) -> None:

@@ -260,7 +260,7 @@ def build_story() -> dict:
             {"step": "Clean", "text": "Types, duplicates, physical range rules, name standardisation, missing internet years set to missing, not zero", "where": "notebooks 01 to 05"},
             {"step": "Validate", "text": "49 checks: SGP4 propagation, Kepler cross-check, stock and flow identities, chi-square recomputed", "where": "backend/pipeline/clean_validate.py"},
             {"step": "Visualise", "text": "Every chart built with Plotly in Python, colours and order fixed in one theme", "where": "backend/viz/figures.py"},
-            {"step": "Serve", "text": "FastAPI returns figures, KPIs and story text as JSON; Next.js and React lay them out", "where": "backend/api, web/"},
+            {"step": "Serve", "text": "FastAPI returns figures, KPIs and story text as JSON; Next.js and React lay them out", "where": "backend/api, app/"},
         ],
         "sources": [
             {"name": "CelesTrak SATCAT", "use": "every catalogued object: type, owner, launch, decay, orbit"},

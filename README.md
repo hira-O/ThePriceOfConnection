@@ -17,7 +17,7 @@ backend/pipeline/         stage 2   validate every table (49 checks), re-derive 
 backend/viz/              stage 3   theme.py (colours, encodings), figures.py (every Plotly chart),
                                     story.py (headlines and KPIs), design.py (What / Why / How note for every chart)
 backend/api/main.py       stage 4   FastAPI: serves figures, KPIs and story text as JSON
-web/                      stage 5   Next.js + React dashboard
+app/                      stage 5   Next.js + React dashboard
 ```
 
 ## The story: one question per page
@@ -65,9 +65,9 @@ You need Python 3.10 or newer and Node.js 20 or newer.
 **Quick (no Python server, also the presentation-day backup)**
 
 ```
-cd web
+cd app
 npm install
-npm run dev            # reads the exported JSON in web/public/api
+npm run dev            # reads the exported JSON in app/public/api
 ```
 
 Open http://localhost:3000.
@@ -76,16 +76,16 @@ Open http://localhost:3000.
 
 ```
 pip install -r backend/requirements.txt
-python -m backend.export_static                      # rebuild web/public/api after changing a chart
+python -m backend.export_static                      # rebuild app/public/api after changing a chart
 uvicorn backend.api.main:app --reload --port 8000    # serve the same JSON live
 ```
 
 ```
-cd web
+cd app
 NEXT_PUBLIC_API_URL=http://localhost:8000/api npm run dev      # Windows PowerShell: $env:NEXT_PUBLIC_API_URL="http://localhost:8000/api"; npm run dev
 ```
 
-`npm run export` builds a static site in `web/out` that any web server can host.
+`npm run export` builds a static site in `app/out` that any web server can host.
 
 **Re-running the whole pipeline**
 

@@ -2,7 +2,7 @@
 api/main.py · FastAPI service for the dashboard.
 
 Run from the repo root:   uvicorn backend.api.main:app --reload --port 8000
-Then start the frontend:  cd web && NEXT_PUBLIC_API_URL=http://localhost:8000/api npm run dev
+Then start the frontend:  cd app && NEXT_PUBLIC_API_URL=http://localhost:8000/api npm run dev
 
 Every response is built by Python: the figures by backend/viz/figures.py, the text and KPIs by backend/viz/story.py.
 """
